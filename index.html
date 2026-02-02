@@ -1,0 +1,3898 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá de Revelação Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec, #e3f2fd);
+            height: 100vh;
+            overflow: hidden;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        /* Modal de Boas-vindas */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .welcome-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalAppear 0.5s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-content h2 {
+            color: #9C27B0;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .welcome-content p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #9C27B0;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .name-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(156, 39, 176, 0.4);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.4);
+        }
+
+        /* Efeitos de partículas para o fundo */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .particle.blue {
+            background: rgba(33, 150, 243, 0.6);
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .particle.pink {
+            background: rgba(233, 30, 99, 0.6);
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.4);
+        }
+
+        /* Efeito de brilho */
+        .glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            opacity: 0;
+            transition: all 1.5s ease-out;
+        }
+
+        .glow-effect.blue {
+            background: radial-gradient(circle, rgba(33, 150, 243, 0.8) 0%, rgba(33, 150, 243, 0) 70%);
+            box-shadow: 0 0 150px rgba(33, 150, 243, 0.7);
+        }
+
+        .glow-effect.pink {
+            background: radial-gradient(circle, rgba(233, 30, 99, 0.8) 0%, rgba(233, 30, 99, 0) 70%);
+            box-shadow: 0 0 150px rgba(233, 30, 99, 0.7);
+        }
+
+        /* Classes para mudança de fundo */
+        body.bg-blue {
+            background: linear-gradient(135deg, #bbdefb, #64b5f6);
+            animation: bluePulse 3s infinite alternate;
+        }
+
+        body.bg-pink {
+            background: linear-gradient(135deg, #f8bbd9, #f06292);
+            animation: pinkPulse 3s infinite alternate;
+        }
+
+        @keyframes bluePulse {
+            0% { background: linear-gradient(135deg, #bbdefb, #64b5f6); }
+            100% { background: linear-gradient(135deg, #90caf9, #2196f3); }
+        }
+
+        @keyframes pinkPulse {
+            0% { background: linear-gradient(135deg, #f8bbd9, #f06292); }
+            100% { background: linear-gradient(135deg, #f48fb1, #e91e63); }
+        }
+
+        /* Efeito de confete */
+        .confetti {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            opacity: 0;
+            transform-origin: center bottom;
+        }
+
+        .confetti-piece.blue {
+            background: linear-gradient(to bottom, #2196F3, #0D47A1);
+        }
+
+        .confetti-piece.pink {
+            background: linear-gradient(to bottom, #E91E63, #880E4F);
+        }
+
+        /* Botão Admin */
+        .admin-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+        }
+
+        /* Eletrocardiograma e Corações Pulsantes */
+        .heart-container {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Eletrocardiograma - Linha de base */
+        .ecg-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Container do gráfico ECG */
+        .ecg-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        /* Linha do ECG */
+        .ecg-path {
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 10;
+            stroke-dashoffset: 1000;
+            animation: ecgMove 3s linear infinite;
+        }
+
+        .team-boy .ecg-path {
+            stroke: rgba(33, 150, 243, 0.8);
+            filter: drop-shadow(0 0 8px rgba(33, 150, 243, 0.6));
+        }
+
+        .team-girl .ecg-path {
+            stroke: rgba(233, 30, 99, 0.8);
+            filter: drop-shadow(0 0 8px rgba(233, 30, 99, 0.6));
+        }
+
+        /* Animação do ECG */
+        @keyframes ecgMove {
+            0% {
+                stroke-dashoffset: 1000;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Picos do ECG */
+        .ecg-peak {
+            position: absolute;
+            width: 6px;
+            height: 20px;
+            background: #2196F3;
+            border-radius: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            animation: ecgPeak 3s linear infinite;
+            box-shadow: 0 0 10px #2196F3;
+        }
+
+        .team-girl .ecg-peak {
+            background: #E91E63;
+            box-shadow: 0 0 10px #E91E63;
+        }
+
+        @keyframes ecgPeak {
+            0% {
+                left: 0;
+                opacity: 0;
+                height: 0;
+            }
+            10% {
+                opacity: 1;
+                height: 25px;
+            }
+            15% {
+                height: 15px;
+            }
+            20% {
+                height: 30px;
+                opacity: 1;
+            }
+            25% {
+                height: 10px;
+            }
+            30% {
+                height: 35px;
+                opacity: 1;
+            }
+            35% {
+                height: 20px;
+            }
+            40% {
+                height: 25px;
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+                height: 10px;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+                height: 0;
+            }
+        }
+
+        /* Coração Pulsante */
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            z-index: 10;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .team-boy .heart {
+            color: #2196F3;
+        }
+
+        .team-girl .heart {
+            color: #E91E63;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+            5% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1;
+            }
+            10% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(1.15);
+                opacity: 1;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        /* Batimentos cardíacos - pontos que se movem */
+        .heart-beat {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2196F3;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            opacity: 0;
+            box-shadow: 0 0 10px #2196F3;
+            animation: heartBeatMove 2s linear infinite;
+        }
+
+        .team-girl .heart-beat {
+            background: #E91E63;
+            box-shadow: 0 0 10px #E91E63;
+        }
+
+        @keyframes heartBeatMove {
+            0% {
+                left: 0;
+                opacity: 0;
+                transform: translateY(-50%) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1.2);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1);
+            }
+            70% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(-50%) scale(1.2);
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+                transform: translateY(-50%) scale(0.5);
+            }
+        }
+
+        /* Monitor cardíaco */
+        .heart-monitor {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .heart-monitor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 50%, rgba(255, 255, 255, 0.05) 50%);
+            background-size: 20px 100%;
+            z-index: 1;
+        }
+
+        .monitor-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .team-boy .monitor-line {
+            background: #2196F3;
+            box-shadow: 0 0 10px #2196F3;
+        }
+
+        .team-girl .monitor-line {
+            background: #E91E63;
+            box-shadow: 0 0 10px #E91E63;
+        }
+
+        .monitor-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            filter: blur(5px);
+            opacity: 0.5;
+        }
+
+        /* Modal de Login Admin */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .login-modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.4s;
+        }
+
+        .modal-overlay.active .login-modal {
+            transform: translateY(0);
+        }
+
+        .login-modal h2 {
+            text-align: center;
+            color: #9C27B0;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #9C27B0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+        }
+
+        .error-message {
+            color: #f44336;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        /* Painel Admin */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+            z-index: 1500;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            right: 0;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-admin {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .close-admin:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .admin-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-section h4 {
+            color: #673AB7;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-control {
+            margin-bottom: 20px;
+        }
+
+        .admin-control label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .admin-control input, .admin-control select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .admin-control input:focus, .admin-control select:focus {
+            outline: none;
+            border-color: #9C27B0;
+        }
+
+        .counter-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .counter-btn {
+            flex: 1;
+            padding: 10px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .counter-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .counter-btn.increment {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-color: #4caf50;
+        }
+
+        .counter-btn.decrement {
+            background: #ffebee;
+            color: #c62828;
+            border-color: #f44336;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn.save {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .action-btn.save:hover {
+            background: #3d8b40;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.reset {
+            background: #f44336;
+            color: white;
+        }
+
+        .action-btn.reset:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .action-btn.edit:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+        }
+
+        /* Lista de Mensagens para Admin */
+        .messages-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        .message-item {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #4CAF50;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .message-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-item.boy {
+            border-left-color: #2196F3;
+        }
+
+        .message-item.girl {
+            border-left-color: #E91E63;
+        }
+
+        .message-item.system {
+            border-left-color: #9C27B0;
+        }
+
+        .message-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .message-item-sender {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .message-item-time {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .message-item-content {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .message-item-actions {
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .message-item:hover .message-item-actions {
+            opacity: 1;
+        }
+
+        .msg-action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .msg-action-btn.edit {
+            background: #FFC107;
+            color: #333;
+        }
+
+        .msg-action-btn.delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .msg-action-btn.reply {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Modal de Edição de Mensagem */
+        .edit-message-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .edit-message-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .edit-message-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.4s;
+        }
+
+        .edit-message-modal.active .edit-message-content {
+            transform: translateY(0);
+        }
+
+        .edit-message-content h3 {
+            color: #673AB7;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-message-form textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .edit-message-form textarea:focus {
+            outline: none;
+            border-color: #9C27B0;
+        }
+
+        .edit-message-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Notificação */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.4s;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        .notification.info {
+            background: #2196F3;
+        }
+
+        .notification.warning {
+            background: #FF9800;
+        }
+
+        .main-container {
+            width: 90%;
+            height: 85vh;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: containerAppear 0.5s ease-out 0.3s forwards;
+        }
+
+        @keyframes containerAppear {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header */
+        header {
+            padding: 18px 30px;
+            background: linear-gradient(to right, #2196F3, #E91E63);
+            color: white;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        header.vote-blue {
+            background: linear-gradient(to right, #0D47A1, #1565C0);
+            animation: headerBlue 2s ease;
+        }
+
+        header.vote-pink {
+            background: linear-gradient(to right, #880E4F, #AD1457);
+            animation: headerPink 2s ease;
+        }
+
+        @keyframes headerBlue {
+            0% { background: linear-gradient(to right, #2196F3, #E91E63); }
+            100% { background: linear-gradient(to right, #0D47A1, #1565C0); }
+        }
+
+        @keyframes headerPink {
+            0% { background: linear-gradient(to right, #2196F3, #E91E63); }
+            100% { background: linear-gradient(to right, #880E4F, #AD1457); }
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .user-name-display {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-countdown {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Seções de votação */
+        .voting-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            min-width: 280px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voting-column::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            z-index: -1;
+        }
+
+        .team-boy {
+            background-color: #f8fbff;
+            border-right: 1px solid #eaeaea;
+        }
+
+        .team-boy.vote-active {
+            background-color: #e3f2fd;
+            animation: boyActive 1.5s ease;
+            box-shadow: inset 0 0 60px rgba(33, 150, 243, 0.3);
+        }
+
+        @keyframes boyActive {
+            0% { background-color: #f8fbff; }
+            50% { background-color: #bbdefb; }
+            100% { background-color: #e3f2fd; }
+        }
+
+        .team-girl {
+            background-color: #fff8fb;
+            border-left: 1px solid #eaeaea;
+        }
+
+        .team-girl.vote-active {
+            background-color: #fce4ec;
+            animation: girlActive 1.5s ease;
+            box-shadow: inset 0 0 60px rgba(233, 30, 99, 0.3);
+        }
+
+        @keyframes girlActive {
+            0% { background-color: #fff8fb; }
+            50% { background-color: #f8bbd9; }
+            100% { background-color: #fce4ec; }
+        }
+
+        .team-title {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .team-boy .team-title {
+            color: #2196F3;
+        }
+
+        .team-boy.vote-active .team-title {
+            color: #0D47A1;
+            text-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+            transform: scale(1.05);
+        }
+
+        .team-girl .team-title {
+            color: #E91E63;
+        }
+
+        .team-girl.vote-active .team-title {
+            color: #880E4F;
+            text-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background-color: white;
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .team-boy.vote-active .stat-box {
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.2);
+        }
+
+        .team-girl.vote-active .stat-box {
+            box-shadow: 0 6px 12px rgba(233, 30, 99, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.4rem;
+            font-weight: bold;
+            transition: all 0.5s ease;
+        }
+
+        .team-boy .stat-value {
+            color: #2196F3;
+        }
+
+        .team-boy.vote-active .stat-value {
+            color: #0D47A1;
+            transform: scale(1.1);
+        }
+
+        .team-girl .stat-value {
+            color: #E91E63;
+        }
+
+        .team-girl.vote-active .stat-value {
+            color: #880E4F;
+            transform: scale(1.1);
+        }
+
+        .vote-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            margin-top: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vote-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .vote-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(100, 100);
+                opacity: 0;
+            }
+        }
+
+        .team-boy .vote-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .team-boy .vote-btn:hover {
+            background-color: #0b7dda;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .team-boy.vote-active .vote-btn {
+            background-color: #0D47A1;
+            box-shadow: 0 8px 25px rgba(13, 71, 161, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .team-girl .vote-btn {
+            background-color: #E91E63;
+            color: white;
+        }
+
+        .team-girl .vote-btn:hover {
+            background-color: #c2185b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+        }
+
+        .team-girl.vote-active .vote-btn {
+            background-color: #880E4F;
+            box-shadow: 0 8px 25px rgba(136, 14, 79, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .rating-section {
+            background-color: #f9f9f9;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 15px;
+            border: 1px solid #eee;
+            transition: all 0.5s ease;
+        }
+
+        .team-boy.vote-active .rating-section {
+            background-color: #e3f2fd;
+            border-color: #2196F3;
+        }
+
+        .team-girl.vote-active .rating-section {
+            background-color: #fce4ec;
+            border-color: #E91E63;
+        }
+
+        .rating-title {
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #666;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .star {
+            color: #ddd;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .star:hover {
+            transform: scale(1.3);
+        }
+
+        .star.active {
+            color: #FFC107;
+        }
+
+        /* Chat section - CENTRAL - AUMENTADA */
+        .chat-column {
+            flex: 2.5; /* Aumentado de 1.5 para 2.5 */
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            min-width: 500px; /* Aumentado de 400px para 500px */
+            border-left: 1px solid #eaeaea;
+            border-right: 1px solid #eaeaea;
+            transition: all 0.5s ease;
+        }
+
+        .chat-header {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: calc(100% - 120px); /* Aumentado para dar mais espaço ao chat */
+        }
+
+        .message {
+            padding: 15px 18px;
+            border-radius: 15px;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.boy {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            align-self: flex-start;
+            max-width: 85%;
+        }
+
+        .message.girl {
+            background-color: #fce4ec;
+            border-left: 5px solid #E91E63;
+            align-self: flex-end;
+            max-width: 85%;
+        }
+
+        .message.system {
+            background-color: #f5f5f5;
+            border-left: 5px solid #4CAF50;
+            align-self: center;
+            text-align: center;
+            max-width: 90%;
+            font-style: italic;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message.boy .message-sender {
+            color: #2196F3;
+        }
+
+        .message.girl .message-sender {
+            color: #E91E63;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #777;
+        }
+
+        .message-content {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* Sistema de reações */
+        .reactions-container {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .reaction-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .reaction-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .reaction-btn.active {
+            background: #e3f2fd;
+            border-color: #2196F3;
+        }
+
+        .reaction-btn.like.active {
+            background: #e8f5e9;
+            border-color: #4CAF50;
+        }
+
+        .reaction-btn.love.active {
+            background: #fce4ec;
+            border-color: #E91E63;
+        }
+
+        .reaction-btn.laugh.active {
+            background: #fff8e1;
+            border-color: #FFC107;
+        }
+
+        .reaction-btn.wow.active {
+            background: #e8eaf6;
+            border-color: #3F51B5;
+        }
+
+        .reaction-btn.sad.active {
+            background: #f3e5f5;
+            border-color: #9C27B0;
+        }
+
+        .reaction-count {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Sistema de respostas */
+        .reply-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .reply-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .replies-container {
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 2px dashed #ccc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .reply {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .reply-sender {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .reply-time {
+            font-size: 0.7rem;
+            color: #777;
+        }
+
+        .reply-form {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .reply-form input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .reply-form button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reply-form button:hover {
+            background-color: #3d8b40;
+        }
+
+        /* Input section */
+        .input-section {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .input-section input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .input-section input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .input-section button {
+            padding: 0 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-section button:hover {
+            background-color: #3d8b40;
+            transform: translateY(-2px);
+        }
+
+        .counter {
+            margin-top: 15px;
+            color: #777;
+            font-size: 0.9rem;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Event panel */
+        .event-panel {
+            padding: 20px 30px;
+            background-color: #f8f8f8;
+            border-top: 1px solid #eaeaea;
+            flex-shrink: 0;
+            transition: all 0.5s ease;
+        }
+
+        .event-header {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #9C27B0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .event-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .event-info-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s;
+        }
+
+        .event-info-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .event-label {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .event-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #9C27B0;
+        }
+
+        /* Custom scrollbar */
+        .chat-container::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .chat-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .main-container {
+                width: 95%;
+            }
+            
+            .team-title {
+                font-size: 1.7rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .admin-panel {
+                width: 350px;
+            }
+            
+            .heart {
+                font-size: 3.5rem;
+            }
+            
+            .user-name-display {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: 10px auto;
+                justify-content: center;
+            }
+            
+            .chat-column {
+                min-width: 450px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            
+            .voting-column, .chat-column {
+                min-width: 100%;
+                border: none;
+                border-bottom: 1px solid #eaeaea;
+            }
+            
+            .chat-column {
+                border-left: none;
+                border-right: none;
+                flex: 1;
+                min-width: 100%;
+            }
+            
+            .main-container {
+                height: 90vh;
+            }
+            
+            .chat-container {
+                max-height: 400px; /* Aumentado para mobile */
+            }
+            
+            .event-countdown, .user-name-display {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin-top: 10px;
+                justify-content: center;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .admin-btn {
+                top: 10px;
+                left: 10px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .heart-container {
+                height: 120px;
+                margin: 15px 0;
+            }
+            
+            .heart {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 98%;
+                height: 95vh;
+                border-radius: 15px;
+            }
+            
+            header {
+                padding: 15px 20px;
+            }
+            
+            header h1 {
+                font-size: 1.9rem;
+            }
+            
+            .team-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .event-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .star {
+                font-size: 1.8rem;
+            }
+            
+            .vote-btn {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+            
+            .input-section button {
+                padding: 0 20px;
+            }
+            
+            .login-modal {
+                padding: 30px 20px;
+            }
+            
+            .edit-message-content {
+                padding: 20px;
+            }
+            
+            .heart-container {
+                height: 100px;
+            }
+            
+            .heart {
+                font-size: 2.5rem;
+            }
+            
+            .heart-monitor {
+                height: 50px;
+            }
+            
+            .welcome-content {
+                padding: 30px 20px;
+            }
+            
+            .welcome-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .chat-column {
+                padding: 20px;
+            }
+        }
+        
+        /* Estilos para botões desabilitados */
+        .vote-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .vote-btn:disabled:hover {
+            transform: none !important;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .already-voted {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos para efeitos visuais -->
+    <div class="particles" id="particles"></div>
+    <div class="glow-effect" id="glow-effect"></div>
+    <div class="confetti" id="confetti"></div>
+    
+    <!-- Modal de Boas-vindas -->
+    <div class="welcome-modal" id="welcome-modal">
+        <div class="welcome-content">
+            <h2><i class="fas fa-baby"></i> Chá de Revelação Online</h2>
+            <p>Bem-vindo(a) à celebração da revelação do bebê de Richard e Verônica!</p>
+            <p>Para participar, por favor, digite seu nome:</p>
+            <input type="text" class="name-input" id="user-name-input" placeholder="Digite seu nome aqui..." maxlength="20">
+            <button class="start-btn" id="start-event-btn">
+                <i class="fas fa-play-circle"></i> Começar a Celebração
+            </button>
+        </div>
+    </div>
+    
+    <!-- Elementos de áudio -->
+    <audio id="background-music" loop>
+        <source src="background_music.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <audio id="heartbeat-sound">
+        <source src="heartbeat.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+    
+    <!-- Botão de Administrador -->
+    <button class="admin-btn" id="admin-btn">
+        <i class="fas fa-user-shield"></i> Admin
+    </button>
+    
+    <!-- Modal de Login Admin -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <h2><i class="fas fa-user-shield"></i> Acesso Administrativo</h2>
+            <div class="input-group">
+                <label for="admin-username">Usuário</label>
+                <input type="text" id="admin-username" placeholder="Digite o usuário admin">
+            </div>
+            <div class="input-group">
+                <label for="admin-password">Senha</label>
+                <input type="password" id="admin-password" placeholder="Digite a senha">
+            </div>
+            <button class="login-btn" id="admin-login-btn">
+                <i class="fas fa-sign-in-alt"></i> Entrar
+            </button>
+            <div class="error-message" id="login-error"></div>
+        </div>
+    </div>
+    
+    <!-- Painel Administrativo -->
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <h3><i class="fas fa-user-cog"></i> Painel Admin</h3>
+            <button class="close-admin" id="close-admin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-section">
+                <h4><i class="fas fa-chart-bar"></i> Controle de Votos</h4>
+                <div class="admin-control">
+                    <label>Votos Time Azul (Menino)</label>
+                    <div class="counter-controls">
+                        <button class="counter-btn decrement" data-target="boy-votes">-</button>
+                        <input type="number" id="admin-boy-votes" value="28" min="0">
+                        <button class="counter-btn increment" data-target="boy-votes">+</button>
+                    </div>
+                </div>
+                <div class="admin-control">
+                    <label>Votos Time Rosa (Menina)</label>
+                    <div class="counter-controls">
+                        <button class="counter-btn decrement" data-target="girl-votes">-</button>
+                        <input type="number" id="admin-girl-votes" value="22" min="0">
+                        <button class="counter-btn increment" data-target="girl-votes">+</button>
+                    </div>
+                </div>
+                <div class="admin-actions">
+                    <button class="action-btn save" id="save-votes">
+                        <i class="fas fa-save"></i> Salvar Votos
+                    </button>
+                    <button class="action-btn reset" id="reset-votes">
+                        <i class="fas fa-redo"></i> Resetar
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h4><i class="fas fa-comments"></i> Gerenciar Mensagens</h4>
+                <div class="admin-control">
+                    <label>Mensagens Restantes</label>
+                    <input type="number" id="admin-message-counter" value="400" min="0">
+                </div>
+                <div class="admin-control">
+                    <label>Mensagens Enviadas</label>
+                    <input type="number" id="admin-sent-messages" value="24" min="0">
+                </div>
+                <div class="admin-control">
+                    <label>Participantes Ativos</label>
+                    <input type="number" id="admin-active-users" value="48" min="0">
+                </div>
+                <div class="admin-actions">
+                    <button class="action-btn save" id="save-counters">
+                        <i class="fas fa-save"></i> Salvar Contadores
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h4><i class="fas fa-edit"></i> Editar Mensagens do Chat</h4>
+                <div class="messages-list" id="admin-messages-list">
+                    <!-- Lista de mensagens será inserida aqui -->
+                </div>
+                <div class="admin-actions">
+                    <button class="action-btn edit" id="refresh-messages">
+                        <i class="fas fa-sync"></i> Atualizar Lista
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h4><i class="fas fa-cog"></i> Configurações do Evento</h4>
+                <div class="admin-control">
+                    <label>Tempo para Revelação (minutos)</label>
+                    <input type="number" id="admin-countdown-time" value="15" min="1" max="60">
+                </div>
+                <div class="admin-control">
+                    <label>Status do Evento</label>
+                    <select id="admin-event-status">
+                        <option value="active">Ativo</option>
+                        <option value="paused">Pausado</option>
+                        <option value="finished">Finalizado</option>
+                    </select>
+                </div>
+                
+                <!-- Controles de Áudio -->
+                <div class="admin-control">
+                    <label>Controle de Áudio</label>
+                    <div class="counter-controls">
+                        <button class="counter-btn" id="toggle-music">Música: ON</button>
+                        <button class="counter-btn" id="toggle-heartbeat">Batimento: ON</button>
+                    </div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="action-btn save" id="save-settings">
+                        <i class="fas fa-save"></i> Salvar Configurações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Edição de Mensagem -->
+    <div class="edit-message-modal" id="edit-message-modal">
+        <div class="edit-message-content">
+            <h3><i class="fas fa-edit"></i> Editar Mensagem</h3>
+            <form class="edit-message-form" id="edit-message-form">
+                <textarea id="edit-message-text" placeholder="Digite o novo conteúdo da mensagem..."></textarea>
+                <div class="edit-message-actions">
+                    <button type="submit" class="action-btn save">
+                        <i class="fas fa-save"></i> Salvar Alterações
+                    </button>
+                    <button type="button" class="action-btn reset" id="cancel-edit">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notificação -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Operação realizada com sucesso!</span>
+    </div>
+    
+    <div class="main-container">
+        <header id="header">
+            <div class="user-name-display" id="user-name-display">
+                <i class="fas fa-user"></i>
+                <span id="current-user-name">Convidado</span>
+            </div>
+            <h1><i class="fas fa-gift"></i> CHÁ DE REVELAÇÃO ONLINE</h1>
+            <p>Celebre conosco a revelação do bebê de Richard e Verônica!</p>
+            <div class="event-countdown">
+                <i class="fas fa-clock"></i>
+                <span id="header-countdown">15:00</span>
+            </div>
+        </header>
+        
+        <div class="content-wrapper">
+            <!-- Coluna do Time Menino -->
+            <section class="voting-column team-boy" id="team-boy">
+                <h2 class="team-title"><i class="fas fa-male"></i> TIME MENINO</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Porcentagem</div>
+                        <div id="boy-life" class="stat-value">56%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Votos</div>
+                        <div id="boy-votes" class="stat-value">28</div>
+                    </div>
+                </div>
+                
+                <!-- Eletrocardiograma e Coração Azul Pulsante -->
+                <div class="heart-container">
+                    <div class="ecg-line"></div>
+                    <div class="ecg-container">
+                        <svg class="ecg-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <path class="ecg-path" d="M0,50 Q20,30 40,50 T80,50 T120,30 T160,50 T200,30 T240,50 T280,30 T320,50" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Picos do ECG -->
+                    <div class="ecg-peak" style="animation-delay: 0s"></div>
+                    <div class="ecg-peak" style="animation-delay: 0.5s"></div>
+                    <div class="ecg-peak" style="animation-delay: 1s"></div>
+                    <div class="ecg-peak" style="animation-delay: 1.5s"></div>
+                    <div class="ecg-peak" style="animation-delay: 2s"></div>
+                    <div class="ecg-peak" style="animation-delay: 2.5s"></div>
+                    
+                    <!-- Batimentos cardíacos -->
+                    <div class="heart-beat" style="animation-delay: 0s"></div>
+                    <div class="heart-beat" style="animation-delay: 0.7s"></div>
+                    <div class="heart-beat" style="animation-delay: 1.4s"></div>
+                    
+                    <!-- Coração Pulsante -->
+                    <div class="heart">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    
+                    <!-- Monitor cardíaco -->
+                    <div class="heart-monitor">
+                        <div class="monitor-line"></div>
+                    </div>
+                </div>
+                
+                <button id="vote-boy" class="vote-btn">
+                    <i class="fas fa-vote-yea"></i> VOTAR MENINO
+                </button>
+                <div id="already-voted-boy" class="already-voted" style="display: none;">
+                    <i class="fas fa-check-circle"></i> Você já votou no time azul
+                </div>
+                <div class="rating-section">
+                    <div class="rating-title">Avaliar previsão:</div>
+                    <div class="stars" id="boy-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Coluna do Chat Central (AUMENTADA) -->
+            <section class="chat-column">
+                <h2 class="chat-header"><i class="fas fa-comments"></i> CHAT DOS AMIGOS</h2>
+                <div class="chat-container" id="chat-container">
+                    <!-- Mensagens serão inseridas aqui via JavaScript -->
+                </div>
+                <div class="counter">Disponível: <span id="message-counter">400</span> mensagens restantes</div>
+                <div class="input-section">
+                    <input type="text" id="message-input" placeholder="Digite sua mensagem para Richard e Verônica..." maxlength="200">
+                    <button id="send-message">
+                        <i class="fas fa-paper-plane"></i> ENVIAR
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Coluna do Time Menina -->
+            <section class="voting-column team-girl" id="team-girl">
+                <h2 class="team-title"><i class="fas fa-female"></i> TIME MENINA</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Porcentagem</div>
+                        <div id="girl-life" class="stat-value">44%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Votos</div>
+                        <div id="girl-votes" class="stat-value">22</div>
+                    </div>
+                </div>
+                
+                <!-- Eletrocardiograma e Coração Rosa Pulsante -->
+                <div class="heart-container">
+                    <div class="ecg-line"></div>
+                    <div class="ecg-container">
+                        <svg class="ecg-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <path class="ecg-path" d="M0,50 Q20,30 40,50 T80,50 T120,30 T160,50 T200,30 T240,50 T280,30 T320,50" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Picos do ECG -->
+                    <div class="ecg-peak" style="animation-delay: 0s"></div>
+                    <div class="ecg-peak" style="animation-delay: 0.5s"></div>
+                    <div class="ecg-peak" style="animation-delay: 1s"></div>
+                    <div class="ecg-peak" style="animation-delay: 1.5s"></div>
+                    <div class="ecg-peak" style="animation-delay: 2s"></div>
+                    <div class="ecg-peak" style="animation-delay: 2.5s"></div>
+                    
+                    <!-- Batimentos cardíacos -->
+                    <div class="heart-beat" style="animation-delay: 0s"></div>
+                    <div class="heart-beat" style="animation-delay: 0.7s"></div>
+                    <div class="heart-beat" style="animation-delay: 1.4s"></div>
+                    
+                    <!-- Coração Pulsante -->
+                    <div class="heart">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    
+                    <!-- Monitor cardíaco -->
+                    <div class="heart-monitor">
+                        <div class="monitor-line"></div>
+                    </div>
+                </div>
+                
+                <button id="vote-girl" class="vote-btn">
+                    <i class="fas fa-vote-yea"></i> VOTAR MENINA
+                </button>
+                <div id="already-voted-girl" class="already-voted" style="display: none;">
+                    <i class="fas fa-check-circle"></i> Você já votou no time rosa
+                </div>
+                <div class="rating-section">
+                    <div class="rating-title">Avaliar previsão:</div>
+                    <div class="stars" id="girl-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Painel de Eventos na parte inferior -->
+        <section class="event-panel">
+            <h2 class="event-header"><i class="fas fa-calendar-alt"></i> PAINEL DO EVENTO</h2>
+            <div class="event-info">
+                <div class="event-info-box">
+                    <div class="event-label">Total de Votos</div>
+                    <div id="total-votes" class="event-value">50</div>
+                </div>
+                <div class="event-info-box">
+                    <div class="event-label">Participantes</div>
+                    <div id="active-users" class="event-value">48</div>
+                </div>
+                <div class="event-info-box">
+                    <div class="event-label">Mensagens Enviadas</div>
+                    <div id="sent-messages" class="event-value">24</div>
+                </div>
+                <div class="event-info-box">
+                    <div class="event-label">Tempo Restante</div>
+                    <div id="reveal-time" class="event-value">14:35</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ==============================
+        // ELEMENTOS DOM PRINCIPAIS
+        // ==============================
+        const welcomeModal = document.getElementById('welcome-modal');
+        const userNameInput = document.getElementById('user-name-input');
+        const startEventBtn = document.getElementById('start-event-btn');
+        const userNameDisplay = document.getElementById('current-user-name');
+        
+        const boyVotesElement = document.getElementById('boy-votes');
+        const girlVotesElement = document.getElementById('girl-votes');
+        const boyLifeElement = document.getElementById('boy-life');
+        const girlLifeElement = document.getElementById('girl-life');
+        const totalVotesElement = document.getElementById('total-votes');
+        const voteBoyButton = document.getElementById('vote-boy');
+        const voteGirlButton = document.getElementById('vote-girl');
+        const alreadyVotedBoy = document.getElementById('already-voted-boy');
+        const alreadyVotedGirl = document.getElementById('already-voted-girl');
+        const messageInput = document.getElementById('message-input');
+        const sendMessageButton = document.getElementById('send-message');
+        const chatContainer = document.getElementById('chat-container');
+        const messageCounterElement = document.getElementById('message-counter');
+        const revealTimeElement = document.getElementById('reveal-time');
+        const headerCountdownElement = document.getElementById('header-countdown');
+        const activeUsersElement = document.getElementById('active-users');
+        const sentMessagesElement = document.getElementById('sent-messages');
+        const boyStars = document.querySelectorAll('#boy-rating .star');
+        const girlStars = document.querySelectorAll('#girl-rating .star');
+        const teamBoySection = document.getElementById('team-boy');
+        const teamGirlSection = document.getElementById('team-girl');
+        const headerElement = document.getElementById('header');
+        const bodyElement = document.body;
+        const particlesContainer = document.getElementById('particles');
+        const glowEffect = document.getElementById('glow-effect');
+        const confettiContainer = document.getElementById('confetti');
+
+        // Elementos de áudio
+        const backgroundMusic = document.getElementById('background-music');
+        const heartbeatSound = document.getElementById('heartbeat-sound');
+
+        // Configurações de volume
+        const BACKGROUND_VOLUME = 0.3;
+        const HEARTBEAT_VOLUME = 1.0;
+
+        // Estado dos sons
+        let isMusicPlaying = true;
+        let isHeartbeatPlaying = true;
+        let heartbeatInterval = null;
+        let hasInteracted = false;
+
+        // Elementos do sistema administrativo
+        const adminBtn = document.getElementById('admin-btn');
+        const loginModal = document.getElementById('login-modal');
+        const adminPanel = document.getElementById('admin-panel');
+        const closeAdminBtn = document.getElementById('close-admin');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const adminUsernameInput = document.getElementById('admin-username');
+        const adminPasswordInput = document.getElementById('admin-password');
+        const loginErrorElement = document.getElementById('login-error');
+        const adminBoyVotesInput = document.getElementById('admin-boy-votes');
+        const adminGirlVotesInput = document.getElementById('admin-girl-votes');
+        const saveVotesBtn = document.getElementById('save-votes');
+        const resetVotesBtn = document.getElementById('reset-votes');
+        const adminMessageCounterInput = document.getElementById('admin-message-counter');
+        const adminSentMessagesInput = document.getElementById('admin-sent-messages');
+        const adminActiveUsersInput = document.getElementById('admin-active-users');
+        const saveCountersBtn = document.getElementById('save-counters');
+        const adminMessagesList = document.getElementById('admin-messages-list');
+        const refreshMessagesBtn = document.getElementById('refresh-messages');
+        const adminCountdownTimeInput = document.getElementById('admin-countdown-time');
+        const adminEventStatusSelect = document.getElementById('admin-event-status');
+        const saveSettingsBtn = document.getElementById('save-settings');
+        const editMessageModal = document.getElementById('edit-message-modal');
+        const editMessageForm = document.getElementById('edit-message-form');
+        const editMessageText = document.getElementById('edit-message-text');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const toggleMusicBtn = document.getElementById('toggle-music');
+        const toggleHeartbeatBtn = document.getElementById('toggle-heartbeat');
+        
+        // Credenciais do administrador
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'charevelacao2023'
+        };
+        
+        // Estado da aplicação
+        let state = {
+            userName: '',
+            boyVotes: 28,
+            girlVotes: 22,
+            messages: 400,
+            sentMessages: 24,
+            activeUsers: 48,
+            boyRating: 0,
+            girlRating: 0,
+            countdownMinutes: 15,
+            countdownSeconds: 0,
+            eventStatus: 'active',
+            users: ["Ana", "Carlos", "Mariana", "Pedro", "Laura", "Ricardo", "Fernanda", "Roberto", "Julia", "Felipe"],
+            reactions: ["like", "love", "laugh", "wow", "sad"],
+            chatMessages: [
+                {
+                    id: 1,
+                    sender: "Sistema",
+                    content: "Bem-vindos ao chá de revelação de Richard e Verônica! Vote no time azul (menino) ou rosa (menina) e participe do chat!",
+                    type: "system",
+                    time: "10:00",
+                    replies: [],
+                    reactions: { like: 12, love: 8, laugh: 3, wow: 5, sad: 0 }
+                },
+                {
+                    id: 2,
+                    sender: "Ana",
+                    content: "Estou tão animada para essa revelação! Vou de time rosa! Minha intuição diz que vai ser uma linda menina!",
+                    type: "girl",
+                    time: "10:05",
+                    replies: [
+                        { id: 21, sender: "Carlos", content: "Concordo com você, Ana! Tenho o mesmo palpite!", time: "10:07" },
+                        { id: 22, sender: "Mariana", content: "Vamos torcer juntas pelo time rosa!", time: "10:08" }
+                    ],
+                    reactions: { like: 15, love: 10, laugh: 2, wow: 3, sad: 0 }
+                },
+                {
+                    id: 3,
+                    sender: "Carlos",
+                    content: "Com certeza vai ser um menino! Time azul tem meu voto! Richard sempre falou que queria um menino para jogar futebol com ele!",
+                    type: "boy",
+                    time: "10:08",
+                    replies: [
+                        { id: 31, sender: "Ricardo", content: "Isso mesmo, Carlos! Time azul na liderança!", time: "10:10" }
+                    ],
+                    reactions: { like: 18, love: 5, laugh: 4, wow: 2, sad: 1 }
+                },
+                {
+                    id: 4,
+                    sender: "Mariana",
+                    content: "Richard e Verônica, desejamos muitas alegrias com o bebê! Seja menino ou menina, será muito amado!",
+                    type: "girl",
+                    time: "10:12",
+                    replies: [],
+                    reactions: { like: 22, love: 18, laugh: 1, wow: 2, sad: 0 }
+                },
+                {
+                    id: 5,
+                    sender: "Pedro",
+                    content: "Não vejo a hora de saber se é menino ou menina! A ansiedade está grande!",
+                    type: "boy",
+                    time: "10:15",
+                    replies: [
+                        { id: 51, sender: "Julia", content: "Estamos todos ansiosos! Mal posso esperar!", time: "10:17" },
+                        { id: 52, sender: "Felipe", content: "O relógio está passando devagar demais!", time: "10:18" }
+                    ],
+                    reactions: { like: 14, love: 6, laugh: 8, wow: 4, sad: 0 }
+                }
+            ],
+            nextMessageId: 6,
+            nextReplyId: 53,
+            currentBackground: null,
+            editingMessageId: null,
+            countdownInterval: null,
+            isAdmin: false,
+            // Nova propriedade para controle de IP/voto único
+            votedIPs: new Set()
+        };
+
+        // ==============================
+        // FUNÇÕES PRINCIPAIS
+        // ==============================
+
+        // Inicializar interface
+        function init() {
+            // Carregar dados salvos do localStorage
+            const savedState = localStorage.getItem('babyRevelationState');
+            if (savedState) {
+                const parsedState = JSON.parse(savedState);
+                state.userName = parsedState.userName || '';
+                state.boyVotes = parsedState.boyVotes || 28;
+                state.girlVotes = parsedState.girlVotes || 22;
+                state.messages = parsedState.messages || 400;
+                state.sentMessages = parsedState.sentMessages || 24;
+                state.activeUsers = parsedState.activeUsers || 48;
+                state.boyRating = parsedState.boyRating || 0;
+                state.girlRating = parsedState.girlRating || 0;
+                state.countdownMinutes = parsedState.countdownMinutes || 15;
+                state.countdownSeconds = parsedState.countdownSeconds || 0;
+                state.eventStatus = parsedState.eventStatus || 'active';
+                state.chatMessages = parsedState.chatMessages || state.chatMessages;
+                state.nextMessageId = parsedState.nextMessageId || 6;
+                state.nextReplyId = parsedState.nextReplyId || 53;
+                
+                // Carregar IPs que já votaram
+                const savedVotedIPs = localStorage.getItem('babyRevelationVotedIPs');
+                if (savedVotedIPs) {
+                    state.votedIPs = new Set(JSON.parse(savedVotedIPs));
+                }
+            }
+            
+            // Verificar se já tem nome salvo
+            if (state.userName && state.userName.trim() !== '') {
+                welcomeModal.style.display = 'none';
+                userNameDisplay.textContent = state.userName;
+                startApp();
+            } else {
+                welcomeModal.style.display = 'flex';
+                userNameInput.focus();
+            }
+        }
+
+        // Iniciar aplicação
+        function startApp() {
+            updateVotes();
+            updateChat();
+            startCountdown();
+            setupStarRatings();
+            updateEventPanel();
+            setupAdminControls();
+            setupHeartAnimations();
+            
+            // Verificar se o usuário já votou (por IP)
+            checkIfUserAlreadyVoted();
+            
+            // Iniciar sons
+            startBackgroundMusic();
+            syncHeartbeatWithAnimation();
+            
+            // Verificar se admin já está logado
+            checkAdminLogin();
+            
+            // Simular usuários ativos
+            setInterval(() => {
+                if (state.eventStatus !== 'active') return;
+                
+                const change = Math.random() > 0.8 ? 1 : (Math.random() > 0.95 ? -1 : 0);
+                if (change !== 0 && state.activeUsers + change >= 1 && state.activeUsers + change <= 100) {
+                    state.activeUsers += change;
+                    updateEventPanel();
+                    saveState();
+                }
+            }, 10000);
+            
+            // Simular algumas mensagens automáticas
+            setInterval(() => {
+                if (state.eventStatus !== 'active' || state.chatMessages.length >= 25) return;
+                
+                if (Math.random() > 0.7) {
+                    const user = state.users[Math.floor(Math.random() * state.users.length)];
+                    const messages = [
+                        "Que emoção! Mal posso esperar pela revelação!",
+                        "Estou torcendo muito pelo time rosa!",
+                        "Time azul é o meu favorito!",
+                        "Richard e Verônica vão ser ótimos pais!",
+                        "Que bebê abençoado, seja menino ou menina!",
+                        "A contagem regressiva está me deixando ansiosa!",
+                        "Alguém mais está tão animado quanto eu?",
+                        "Parabéns ao casal por esse momento tão especial!",
+                        "Vamos ver quem acerta o palpite!",
+                        "Que momento lindo para a família!"
+                    ];
+                    const message = messages[Math.floor(Math.random() * messages.length)];
+                    const type = Math.random() > 0.5 ? "boy" : "girl";
+                    
+                    const newMessage = {
+                        id: state.nextMessageId++,
+                        sender: user,
+                        content: message,
+                        type: type,
+                        time: getCurrentTime(),
+                        replies: [],
+                        reactions: { like: 0, love: 0, laugh: 0, wow: 0, sad: 0 }
+                    };
+                    
+                    state.chatMessages.push(newMessage);
+                    updateChat();
+                    
+                    // Adicionar algumas reações aleatórias
+                    setTimeout(() => {
+                        const reactionTypes = ["like", "love", "laugh", "wow"];
+                        const randomReaction = reactionTypes[Math.floor(Math.random() * reactionTypes.length)];
+                        const count = Math.floor(Math.random() * 5) + 1;
+                        newMessage.reactions[randomReaction] += count;
+                        updateChat();
+                        saveState();
+                    }, 2000);
+                    
+                    saveState();
+                }
+            }, 15000);
+        }
+
+        // ==============================
+        // SISTEMA DE ÁUDIO
+        // ==============================
+
+        // Função para iniciar a música de fundo
+        function startBackgroundMusic() {
+            if (backgroundMusic) {
+                backgroundMusic.volume = BACKGROUND_VOLUME;
+                backgroundMusic.loop = true;
+                
+                // Tocar música apenas após interação do usuário
+                document.addEventListener('click', initAudioOnFirstInteraction, { once: true });
+            }
+        }
+
+        // Função para iniciar áudio na primeira interação
+        function initAudioOnFirstInteraction() {
+            if (!hasInteracted) {
+                hasInteracted = true;
+                if (backgroundMusic) {
+                    const playPromise = backgroundMusic.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            console.log('Música de fundo iniciada');
+                        }).catch(error => {
+                            console.log('Erro ao iniciar música:', error);
+                        });
+                    }
+                }
+            }
+        }
+
+        // Função para tocar batimento cardíaco
+        function playHeartbeat() {
+            if (heartbeatSound && isHeartbeatPlaying) {
+                heartbeatSound.volume = HEARTBEAT_VOLUME;
+                heartbeatSound.currentTime = 0;
+                
+                const playPromise = heartbeatSound.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log('Erro ao tocar batimento:', error);
+                    });
+                }
+            }
+        }
+
+        // Função para sincronizar batimento cardíaco com a animação
+        function syncHeartbeatWithAnimation() {
+            // Calcular intervalo baseado nos votos
+            const totalVotes = state.boyVotes + state.girlVotes;
+            let heartbeatSpeed = 1500; // velocidade padrão em ms
+            
+            if (totalVotes > 0) {
+                const boyPercentage = (state.boyVotes / totalVotes) * 100;
+                const girlPercentage = (state.girlVotes / totalVotes) * 100;
+                
+                // Calcular velocidade média baseada nas porcentagens
+                const avgPercentage = (boyPercentage + girlPercentage) / 2;
+                
+                // Ajustar velocidade: quanto maior a porcentagem, mais rápido o batimento
+                heartbeatSpeed = 1500 - (avgPercentage * 10); // Entre 500ms e 1500ms
+                heartbeatSpeed = Math.max(500, Math.min(1500, heartbeatSpeed)); // Limitar entre 500 e 1500ms
+            }
+            
+            // Limpar intervalo anterior
+            if (heartbeatInterval) {
+                clearInterval(heartbeatInterval);
+            }
+            
+            if (!isHeartbeatPlaying) return;
+            
+            // Criar novo intervalo
+            heartbeatInterval = setInterval(() => {
+                if (state.eventStatus === 'active') {
+                    playHeartbeat();
+                }
+            }, heartbeatSpeed);
+            
+            // Tocar imediatamente o primeiro batimento
+            setTimeout(() => {
+                if (state.eventStatus === 'active') {
+                    playHeartbeat();
+                }
+            }, 100);
+        }
+
+        // ==============================
+        // SISTEMA DE VOTO ÚNICO POR IP
+        // ==============================
+
+        // Obter identificador único do usuário (simulação de IP)
+        function getUserIdentifier() {
+            // Em um sistema real, você obteria o IP do usuário via backend
+            // Como estamos no frontend, usamos uma combinação de dados do navegador
+            // NOTA: Esta é uma solução simplificada para demonstração
+            const userData = {
+                userAgent: navigator.userAgent,
+                language: navigator.language,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                screenResolution: `${window.screen.width}x${window.screen.height}`,
+                // Adicionar cookie ou localStorage ID se existir
+                localStorageId: localStorage.getItem('userUniqueId') || null
+            };
+            
+            // Criar um ID único baseado nos dados
+            let uniqueId = btoa(JSON.stringify(userData));
+            
+            // Salvar no localStorage para persistência
+            if (!localStorage.getItem('userUniqueId')) {
+                localStorage.setItem('userUniqueId', uniqueId);
+            }
+            
+            return uniqueId;
+        }
+
+        // Verificar se o usuário já votou
+        function checkIfUserAlreadyVoted() {
+            const userIdentifier = getUserIdentifier();
+            
+            if (state.votedIPs.has(userIdentifier)) {
+                // Usuário já votou, desabilitar botões
+                disableVoteButtons();
+                
+                // Determinar em qual time votou (poderia ser armazenado separadamente)
+                // Por enquanto, apenas mostra que já votou
+                alreadyVotedBoy.style.display = 'block';
+                alreadyVotedGirl.style.display = 'block';
+                
+                return true;
+            }
+            
+            return false;
+        }
+
+        // Marcar que o usuário votou
+        function markUserAsVoted() {
+            const userIdentifier = getUserIdentifier();
+            state.votedIPs.add(userIdentifier);
+            
+            // Salvar no localStorage
+            const votedIPsArray = Array.from(state.votedIPs);
+            localStorage.setItem('babyRevelationVotedIPs', JSON.stringify(votedIPsArray));
+            
+            // Desabilitar botões de voto
+            disableVoteButtons();
+            
+            // Mostrar mensagem de que já votou
+            alreadyVotedBoy.style.display = 'block';
+            alreadyVotedGirl.style.display = 'block';
+        }
+
+        // Desabilitar botões de voto
+        function disableVoteButtons() {
+            voteBoyButton.disabled = true;
+            voteGirlButton.disabled = true;
+            voteBoyButton.style.opacity = 0.6;
+            voteGirlButton.style.opacity = 0.6;
+        }
+
+        // Habilitar botões de voto (para admin)
+        function enableVoteButtons() {
+            voteBoyButton.disabled = false;
+            voteGirlButton.disabled = false;
+            voteBoyButton.style.opacity = 1;
+            voteGirlButton.style.opacity = 1;
+            alreadyVotedBoy.style.display = 'none';
+            alreadyVotedGirl.style.display = 'none';
+        }
+
+        // ==============================
+        // EVENTOS DE INTERAÇÃO
+        // ==============================
+
+        // Evento de início
+        startEventBtn.addEventListener('click', () => {
+            const userName = userNameInput.value.trim();
+            if (!userName) {
+                userNameInput.style.borderColor = '#f44336';
+                userNameInput.placeholder = 'Por favor, digite seu nome!';
+                return;
+            }
+            
+            state.userName = userName;
+            userNameDisplay.textContent = userName;
+            welcomeModal.style.display = 'none';
+            saveState();
+            startApp();
+            
+            // Iniciar interação de áudio
+            initAudioOnFirstInteraction();
+        });
+
+        // Permitir Enter no campo de nome
+        userNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                startEventBtn.click();
+            }
+        });
+
+        // Configurar animações dos corações
+        function setupHeartAnimations() {
+            // Sincronizar batimento cardíaco com animação
+            syncHeartbeatWithAnimation();
+            
+            // Aumentar a intensidade do batimento cardíaco quando recebe voto
+            voteBoyButton.addEventListener('click', () => {
+                const heart = document.querySelector('.team-boy .heart');
+                heart.style.animation = 'none';
+                setTimeout(() => {
+                    heart.style.animation = 'heartbeat 0.8s ease-in-out infinite';
+                }, 10);
+                
+                // Efeito no ECG
+                const ecgPath = document.querySelector('.team-boy .ecg-path');
+                ecgPath.style.strokeWidth = '5';
+                setTimeout(() => {
+                    ecgPath.style.strokeWidth = '3';
+                }, 500);
+                
+                // Resincronizar batimento após voto
+                setTimeout(() => {
+                    syncHeartbeatWithAnimation();
+                }, 100);
+            });
+            
+            voteGirlButton.addEventListener('click', () => {
+                const heart = document.querySelector('.team-girl .heart');
+                heart.style.animation = 'none';
+                setTimeout(() => {
+                    heart.style.animation = 'heartbeat 0.8s ease-in-out infinite';
+                }, 10);
+                
+                // Efeito no ECG
+                const ecgPath = document.querySelector('.team-girl .ecg-path');
+                ecgPath.style.strokeWidth = '5';
+                setTimeout(() => {
+                    ecgPath.style.strokeWidth = '3';
+                }, 500);
+                
+                // Resincronizar batimento após voto
+                setTimeout(() => {
+                    syncHeartbeatWithAnimation();
+                }, 100);
+            });
+        }
+
+        // Configurar controles administrativos
+        function setupAdminControls() {
+            // Botão Admin
+            adminBtn.addEventListener('click', () => {
+                if (state.isAdmin) {
+                    adminPanel.classList.add('active');
+                } else {
+                    loginModal.classList.add('active');
+                    adminUsernameInput.focus();
+                }
+            });
+            
+            // Fechar modal de login
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.classList.remove('active');
+                    resetLoginForm();
+                }
+            });
+            
+            // Login do admin
+            adminLoginBtn.addEventListener('click', () => {
+                const username = adminUsernameInput.value.trim();
+                const password = adminPasswordInput.value.trim();
+                
+                if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    state.isAdmin = true;
+                    localStorage.setItem('adminLoggedIn', 'true');
+                    localStorage.setItem('adminLoginTime', Date.now());
+                    
+                    loginModal.classList.remove('active');
+                    adminPanel.classList.add('active');
+                    resetLoginForm();
+                    showNotification('Login administrativo realizado com sucesso!', 'success');
+                    
+                    // Atualizar lista de mensagens
+                    updateAdminMessagesList();
+                } else {
+                    loginErrorElement.textContent = 'Usuário ou senha incorretos!';
+                    adminPasswordInput.value = '';
+                    adminPasswordInput.focus();
+                }
+            });
+            
+            // Enter no formulário de login
+            adminUsernameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    adminPasswordInput.focus();
+                }
+            });
+            
+            adminPasswordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    adminLoginBtn.click();
+                }
+            });
+            
+            // Fechar painel admin
+            closeAdminBtn.addEventListener('click', () => {
+                adminPanel.classList.remove('active');
+            });
+            
+            // Controles de votos
+            document.querySelectorAll('.counter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('increment') && !e.target.classList.contains('decrement')) return;
+                    
+                    const target = e.target.getAttribute('data-target');
+                    const isIncrement = e.target.classList.contains('increment');
+                    
+                    let input;
+                    if (target === 'boy-votes') {
+                        input = adminBoyVotesInput;
+                    } else if (target === 'girl-votes') {
+                        input = adminGirlVotesInput;
+                    }
+                    
+                    let value = parseInt(input.value);
+                    value = isIncrement ? value + 1 : Math.max(0, value - 1);
+                    input.value = value;
+                });
+            });
+            
+            // Salvar votos
+            saveVotesBtn.addEventListener('click', () => {
+                const boyVotes = parseInt(adminBoyVotesInput.value) || 0;
+                const girlVotes = parseInt(adminGirlVotesInput.value) || 0;
+                
+                state.boyVotes = boyVotes;
+                state.girlVotes = girlVotes;
+                
+                updateVotes();
+                updateAdminMessagesList();
+                showNotification('Votos atualizados com sucesso!', 'success');
+            });
+            
+            // Resetar votos
+            resetVotesBtn.addEventListener('click', () => {
+                if (confirm('Tem certeza que deseja resetar todos os votos? Isso também permitirá que todos votem novamente.')) {
+                    state.boyVotes = 0;
+                    state.girlVotes = 0;
+                    
+                    // Limpar IPs que votaram
+                    state.votedIPs.clear();
+                    localStorage.removeItem('babyRevelationVotedIPs');
+                    
+                    adminBoyVotesInput.value = 0;
+                    adminGirlVotesInput.value = 0;
+                    
+                    updateVotes();
+                    updateAdminMessagesList();
+                    showNotification('Votos resetados com sucesso! Todos podem votar novamente.', 'success');
+                    
+                    // Habilitar botões de voto para o usuário atual
+                    enableVoteButtons();
+                }
+            });
+            
+            // Salvar contadores
+            saveCountersBtn.addEventListener('click', () => {
+                state.messages = parseInt(adminMessageCounterInput.value) || 400;
+                state.sentMessages = parseInt(adminSentMessagesInput.value) || 0;
+                state.activeUsers = parseInt(adminActiveUsersInput.value) || 1;
+                
+                messageCounterElement.textContent = state.messages;
+                updateEventPanel();
+                saveState();
+                showNotification('Contadores atualizados com sucesso!', 'success');
+            });
+            
+            // Atualizar lista de mensagens
+            refreshMessagesBtn.addEventListener('click', () => {
+                updateAdminMessagesList();
+                showNotification('Lista de mensagens atualizada!', 'info');
+            });
+            
+            // Salvar configurações
+            saveSettingsBtn.addEventListener('click', () => {
+                const minutes = parseInt(adminCountdownTimeInput.value) || 15;
+                const status = adminEventStatusSelect.value;
+                
+                state.countdownMinutes = minutes;
+                state.countdownSeconds = 0;
+                state.eventStatus = status;
+                
+                // Reiniciar contagem regressiva
+                if (state.countdownInterval) {
+                    clearInterval(state.countdownInterval);
+                }
+                
+                if (status === 'active') {
+                    startCountdown();
+                } else if (status === 'paused') {
+                    revealTimeElement.textContent = "PAUSADO";
+                    headerCountdownElement.textContent = "PAUSADO";
+                } else if (status === 'finished') {
+                    revealTimeElement.textContent = "FINALIZADO";
+                    headerCountdownElement.textContent = "FINALIZADO";
+                }
+                
+                saveState();
+                showNotification('Configurações salvas com sucesso!', 'success');
+            });
+            
+            // Controles de áudio
+            toggleMusicBtn.addEventListener('click', () => {
+                if (isMusicPlaying) {
+                    backgroundMusic.pause();
+                    toggleMusicBtn.textContent = 'Música: OFF';
+                    isMusicPlaying = false;
+                } else {
+                    backgroundMusic.play();
+                    toggleMusicBtn.textContent = 'Música: ON';
+                    isMusicPlaying = true;
+                }
+            });
+            
+            toggleHeartbeatBtn.addEventListener('click', () => {
+                if (isHeartbeatPlaying) {
+                    clearInterval(heartbeatInterval);
+                    toggleHeartbeatBtn.textContent = 'Batimento: OFF';
+                    isHeartbeatPlaying = false;
+                } else {
+                    syncHeartbeatWithAnimation();
+                    toggleHeartbeatBtn.textContent = 'Batimento: ON';
+                    isHeartbeatPlaying = true;
+                }
+            });
+            
+            // Cancelar edição de mensagem
+            cancelEditBtn.addEventListener('click', () => {
+                editMessageModal.classList.remove('active');
+                state.editingMessageId = null;
+            });
+            
+            // Salvar edição de mensagem
+            editMessageForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (state.editingMessageId) {
+                    const newContent = editMessageText.value.trim();
+                    if (newContent) {
+                        const message = state.chatMessages.find(m => m.id === state.editingMessageId);
+                        if (message) {
+                            message.content = newContent;
+                            updateChat();
+                            updateAdminMessagesList();
+                            saveState();
+                            showNotification('Mensagem editada com sucesso!', 'success');
+                        }
+                    }
+                }
+                
+                editMessageModal.classList.remove('active');
+                state.editingMessageId = null;
+            });
+            
+            // Fechar modal de edição ao clicar fora
+            editMessageModal.addEventListener('click', (e) => {
+                if (e.target === editMessageModal) {
+                    editMessageModal.classList.remove('active');
+                    state.editingMessageId = null;
+                }
+            });
+        }
+
+        // Verificar login do admin
+        function checkAdminLogin() {
+            const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+            const loginTime = parseInt(localStorage.getItem('adminLoginTime') || 0);
+            const currentTime = Date.now();
+            const hoursSinceLogin = (currentTime - loginTime) / (1000 * 60 * 60);
+            
+            // Logout automático após 2 horas
+            if (isLoggedIn && hoursSinceLogin < 2) {
+                state.isAdmin = true;
+            } else {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminLoginTime');
+                state.isAdmin = false;
+            }
+        }
+
+        // Resetar formulário de login
+        function resetLoginForm() {
+            adminUsernameInput.value = '';
+            adminPasswordInput.value = '';
+            loginErrorElement.textContent = '';
+        }
+
+        // ==============================
+        // SISTEMA DE VOTAÇÃO
+        // ==============================
+
+        // Configurar eventos de votação
+        voteBoyButton.addEventListener('click', () => {
+            if (state.eventStatus !== 'active') {
+                showNotification('O evento não está ativo no momento.', 'warning');
+                return;
+            }
+            
+            // Verificar se o usuário já votou
+            if (checkIfUserAlreadyVoted()) {
+                showNotification('Você já votou! Apenas um voto por pessoa é permitido.', 'warning');
+                return;
+            }
+            
+            state.boyVotes++;
+            state.sentMessages++;
+            updateVotes();
+            updateEventPanel();
+            
+            // Marcar que o usuário votou
+            markUserAsVoted();
+            
+            // Efeito visual especial
+            triggerVoteEffect('boy');
+            
+            addChatMessage(state.userName, `Acabei de votar no time azul (menino)!`, "boy");
+            voteBoyButton.classList.add('pulse');
+            setTimeout(() => voteBoyButton.classList.remove('pulse'), 500);
+            
+            // Atualizar lista de mensagens no painel admin
+            if (state.isAdmin) {
+                updateAdminMessagesList();
+            }
+        });
+
+        voteGirlButton.addEventListener('click', () => {
+            if (state.eventStatus !== 'active') {
+                showNotification('O evento não está ativo no momento.', 'warning');
+                return;
+            }
+            
+            // Verificar se o usuário já votou
+            if (checkIfUserAlreadyVoted()) {
+                showNotification('Você já votou! Apenas um voto por pessoa é permitido.', 'warning');
+                return;
+            }
+            
+            state.girlVotes++;
+            state.sentMessages++;
+            updateVotes();
+            updateEventPanel();
+            
+            // Marcar que o usuário votou
+            markUserAsVoted();
+            
+            // Efeito visual especial
+            triggerVoteEffect('girl');
+            
+            addChatMessage(state.userName, `Acabei de votar no time rosa (menina)!`, "girl");
+            voteGirlButton.classList.add('pulse');
+            setTimeout(() => voteGirlButton.classList.remove('pulse'), 500);
+            
+            // Atualizar lista de mensagens no painel admin
+            if (state.isAdmin) {
+                updateAdminMessagesList();
+            }
+        });
+
+        // ==============================
+        // SISTEMA DE CHAT
+        // ==============================
+
+        // Configurar sistema de chat
+        sendMessageButton.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const messageText = messageInput.value.trim();
+            
+            if (!state.userName || state.userName.trim() === '') {
+                showNotification('Por favor, digite seu nome primeiro!', 'error');
+                return;
+            }
+            
+            if (state.eventStatus !== 'active') {
+                showNotification('O evento não está ativo no momento.', 'warning');
+                return;
+            }
+            
+            if (!messageText) {
+                showNotification('Por favor, digite uma mensagem!', 'warning');
+                return;
+            }
+            
+            if (messageText && state.messages > 0) {
+                const type = Math.random() > 0.5 ? "boy" : "girl";
+                addChatMessage(state.userName, messageText, type);
+                messageInput.value = "";
+                state.messages--;
+                state.sentMessages++;
+                messageCounterElement.textContent = state.messages;
+                updateEventPanel();
+                saveState();
+                
+                // Resposta automática
+                setTimeout(() => {
+                    const responses = [
+                        "Que mensagem legal! Obrigado por participar!",
+                        "Estamos tão felizes com sua participação!",
+                        "Obrigado pelo apoio! Richard e Verônica agradecem!",
+                        "Que mensagem incrível para o casal!",
+                        "A revelação está cada vez mais próxima!"
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    const randomUser = state.users[Math.floor(Math.random() * state.users.length)];
+                    addChatMessage(randomUser, randomResponse, "system");
+                }, 1000 + Math.random() * 2000);
+                
+                // Atualizar lista de mensagens no painel admin
+                if (state.isAdmin) {
+                    updateAdminMessagesList();
+                }
+            } else if (state.messages <= 0) {
+                showNotification('Limite de mensagens atingido!', 'warning');
+            }
+        }
+
+        function addChatMessage(sender, content, type) {
+            const newMessage = {
+                id: state.nextMessageId++,
+                sender: sender,
+                content: content,
+                type: type,
+                time: getCurrentTime(),
+                replies: [],
+                reactions: { like: 0, love: 0, laugh: 0, wow: 0, sad: 0 }
+            };
+            
+            state.chatMessages.push(newMessage);
+            updateChat();
+            saveState();
+        }
+
+        // Adicionar resposta a uma mensagem
+        function addReply(messageId, sender, content) {
+            const message = state.chatMessages.find(m => m.id === messageId);
+            if (message) {
+                const newReply = {
+                    id: state.nextReplyId++,
+                    sender: sender,
+                    content: content,
+                    time: getCurrentTime()
+                };
+                
+                message.replies.push(newReply);
+                updateChat();
+                saveState();
+            }
+        }
+
+        // Adicionar reação a uma mensagem
+        function addReaction(messageId, reactionType) {
+            const message = state.chatMessages.find(m => m.id === messageId);
+            if (message && message.reactions[reactionType] !== undefined) {
+                message.reactions[reactionType]++;
+                updateChat();
+                saveState();
+            }
+        }
+
+        // Obter hora atual formatada
+        function getCurrentTime() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        // Atualizar chat
+        function updateChat() {
+            chatContainer.innerHTML = '';
+            
+            state.chatMessages.forEach(msg => {
+                const messageElement = createMessageElement(msg);
+                chatContainer.appendChild(messageElement);
+            });
+            
+            // Scroll para a última mensagem
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // Criar elemento de mensagem
+        function createMessageElement(message) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', message.type);
+            messageElement.dataset.id = message.id;
+            
+            // Ícone baseado no tipo de mensagem
+            let icon = '';
+            if (message.type === 'boy') icon = '<i class="fas fa-male"></i>';
+            else if (message.type === 'girl') icon = '<i class="fas fa-female"></i>';
+            else icon = '<i class="fas fa-robot"></i>';
+            
+            // Cabeçalho da mensagem
+            const messageHeader = document.createElement('div');
+            messageHeader.classList.add('message-header');
+            
+            const messageSender = document.createElement('div');
+            messageSender.classList.add('message-sender');
+            messageSender.innerHTML = `${icon} ${message.sender}`;
+            
+            const messageTime = document.createElement('div');
+            messageTime.classList.add('message-time');
+            messageTime.textContent = message.time;
+            
+            messageHeader.appendChild(messageSender);
+            messageHeader.appendChild(messageTime);
+            
+            // Conteúdo da mensagem
+            const messageContent = document.createElement('div');
+            messageContent.classList.add('message-content');
+            messageContent.textContent = message.content;
+            
+            // Sistema de reações
+            const reactionsContainer = document.createElement('div');
+            reactionsContainer.classList.add('reactions-container');
+            
+            // Botões de reação
+            const reactionButtons = [
+                { type: 'like', icon: '👍', label: 'Curtir' },
+                { type: 'love', icon: '❤️', label: 'Amar' },
+                { type: 'laugh', icon: '😄', label: 'Rir' },
+                { type: 'wow', icon: '😮', label: 'Uau' },
+                { type: 'sad', icon: '😢', label: 'Triste' }
+            ];
+            
+            reactionButtons.forEach(reaction => {
+                const reactionBtn = document.createElement('button');
+                reactionBtn.classList.add('reaction-btn', reaction.type);
+                reactionBtn.innerHTML = `${reaction.icon} <span class="reaction-count">${message.reactions[reaction.type] || 0}</span>`;
+                reactionBtn.title = reaction.label;
+                
+                reactionBtn.addEventListener('click', () => {
+                    if (!state.userName || state.userName.trim() === '') {
+                        showNotification('Por favor, digite seu nome primeiro!', 'error');
+                        return;
+                    }
+                    addReaction(message.id, reaction.type);
+                });
+                
+                reactionsContainer.appendChild(reactionBtn);
+            });
+            
+            // Botão de responder
+            const replyBtn = document.createElement('button');
+            replyBtn.classList.add('reply-btn');
+            replyBtn.innerHTML = '<i class="fas fa-reply"></i> Responder';
+            
+            replyBtn.addEventListener('click', () => {
+                if (!state.userName || state.userName.trim() === '') {
+                    showNotification('Por favor, digite seu nome primeiro!', 'error');
+                    return;
+                }
+                
+                // Verificar se já existe um formulário de resposta
+                const existingForm = messageElement.querySelector('.reply-form');
+                if (existingForm) {
+                    existingForm.remove();
+                    return;
+                }
+                
+                // Criar formulário de resposta
+                const replyForm = document.createElement('div');
+                replyForm.classList.add('reply-form');
+                
+                const replyInput = document.createElement('input');
+                replyInput.type = 'text';
+                replyInput.placeholder = 'Escreva uma resposta...';
+                replyInput.maxLength = 100;
+                
+                const replySubmitBtn = document.createElement('button');
+                replySubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                replySubmitBtn.title = 'Enviar resposta';
+                
+                replySubmitBtn.addEventListener('click', () => {
+                    const replyText = replyInput.value.trim();
+                    if (replyText) {
+                        addReply(message.id, state.userName, replyText);
+                        replyForm.remove();
+                    }
+                });
+                
+                replyInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const replyText = replyInput.value.trim();
+                        if (replyText) {
+                            addReply(message.id, state.userName, replyText);
+                            replyForm.remove();
+                        }
+                    }
+                });
+                
+                replyForm.appendChild(replyInput);
+                replyForm.appendChild(replySubmitBtn);
+                
+                // Adicionar formulário após o container de reações
+                reactionsContainer.after(replyForm);
+                replyInput.focus();
+            });
+            
+            // Container de respostas
+            const repliesContainer = document.createElement('div');
+            repliesContainer.classList.add('replies-container');
+            
+            // Adicionar respostas existentes
+            message.replies.forEach(reply => {
+                const replyElement = document.createElement('div');
+                replyElement.classList.add('reply');
+                
+                const replyHeader = document.createElement('div');
+                replyHeader.classList.add('reply-header');
+                
+                const replySender = document.createElement('div');
+                replySender.classList.add('reply-sender');
+                replySender.textContent = reply.sender;
+                
+                const replyTime = document.createElement('div');
+                replyTime.classList.add('reply-time');
+                replyTime.textContent = reply.time;
+                
+                replyHeader.appendChild(replySender);
+                replyHeader.appendChild(replyTime);
+                
+                const replyContent = document.createElement('div');
+                replyContent.textContent = reply.content;
+                
+                replyElement.appendChild(replyHeader);
+                replyElement.appendChild(replyContent);
+                
+                repliesContainer.appendChild(replyElement);
+            });
+            
+            // Montar a mensagem completa
+            messageElement.appendChild(messageHeader);
+            messageElement.appendChild(messageContent);
+            messageElement.appendChild(reactionsContainer);
+            messageElement.appendChild(replyBtn);
+            
+            if (message.replies.length > 0) {
+                messageElement.appendChild(repliesContainer);
+            }
+            
+            return messageElement;
+        }
+
+        // ==============================
+        // FUNÇÕES UTILITÁRIAS
+        // ==============================
+
+        // Atualizar contadores de votos
+        function updateVotes() {
+            boyVotesElement.textContent = state.boyVotes;
+            girlVotesElement.textContent = state.girlVotes;
+            
+            // Calcular "vida" como porcentagem de votos
+            const totalVotes = state.boyVotes + state.girlVotes;
+            const boyLife = totalVotes > 0 ? Math.round((state.boyVotes / totalVotes) * 100) : 0;
+            const girlLife = totalVotes > 0 ? Math.round((state.girlVotes / totalVotes) * 100) : 0;
+            
+            boyLifeElement.textContent = `${boyLife}%`;
+            girlLifeElement.textContent = `${girlLife}%`;
+            
+            totalVotesElement.textContent = totalVotes;
+            
+            // Salvar no localStorage
+            saveState();
+        }
+        
+        // Atualizar painel de eventos
+        function updateEventPanel() {
+            activeUsersElement.textContent = state.activeUsers;
+            sentMessagesElement.textContent = state.sentMessages;
+        }
+
+        // Configurar contagem regressiva
+        function startCountdown() {
+            let minutes = state.countdownMinutes;
+            let seconds = state.countdownSeconds;
+            
+            if (state.countdownInterval) {
+                clearInterval(state.countdownInterval);
+            }
+            
+            state.countdownInterval = setInterval(() => {
+                if (state.eventStatus !== 'active') return;
+                
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        clearInterval(state.countdownInterval);
+                        revealTimeElement.textContent = "REVELADO!";
+                        headerCountdownElement.textContent = "REVELADO!";
+                        revealTimeElement.style.color = "#4CAF50";
+                        revealTimeElement.style.fontSize = "2.2rem";
+                        
+                        addChatMessage("Sistema", "A revelação aconteceu! O bebê é...", "system");
+                        
+                        // Revelação surpresa após 3 segundos
+                        setTimeout(() => {
+                            const isBoy = state.boyVotes > state.girlVotes;
+                            const result = isBoy ? "UM MENINO! 🎉👶" : "UMA MENINA! 🎉👶";
+                            revealTimeElement.textContent = result;
+                            headerCountdownElement.textContent = result;
+                            addChatMessage("Sistema", `É... ${result} Parabéns Richard e Verônica!`, "system");
+                            
+                            // Efeito especial na revelação
+                            if (isBoy) {
+                                triggerVoteEffect('boy');
+                            } else {
+                                triggerVoteEffect('girl');
+                            }
+                            
+                            // Parar o batimento cardíaco e tocar música comemorativa
+                            if (heartbeatInterval) {
+                                clearInterval(heartbeatInterval);
+                            }
+                            
+                            // Aumentar volume da música de fundo para celebrar
+                            if (backgroundMusic) {
+                                backgroundMusic.volume = 0.7;
+                            }
+                        }, 3000);
+                        
+                        return;
+                    }
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+                
+                // Mudar cor quando estiver perto do fim
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (minutes < 2) {
+                    revealTimeElement.style.color = "#FF5722";
+                    headerCountdownElement.style.color = "#FF5722";
+                } else if (minutes < 5) {
+                    revealTimeElement.style.color = "#FF9800";
+                    headerCountdownElement.style.color = "#FF9800";
+                } else {
+                    revealTimeElement.style.color = "#9C27B0";
+                    headerCountdownElement.style.color = "inherit";
+                }
+                
+                revealTimeElement.textContent = timeString;
+                headerCountdownElement.textContent = timeString;
+                
+                // Atualizar estado
+                state.countdownMinutes = minutes;
+                state.countdownSeconds = seconds;
+            }, 1000);
+        }
+
+        // Configurar sistema de avaliação por estrelas
+        function setupStarRatings() {
+            boyStars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.getAttribute('data-rating'));
+                    state.boyRating = rating;
+                    updateStarDisplay();
+                    saveState();
+                    addChatMessage(state.userName, `Avaliei a previsão do time azul com ${rating} estrela(s)!`, "boy");
+                });
+            });
+
+            girlStars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.getAttribute('data-rating'));
+                    state.girlRating = rating;
+                    updateStarDisplay();
+                    saveState();
+                    addChatMessage(state.userName, `Avaliei a previsão do time rosa com ${rating} estrela(s)!`, "girl");
+                });
+            });
+        }
+
+        function updateStarDisplay() {
+            // Atualizar estrelas do time azul
+            boyStars.forEach(star => {
+                const starRating = parseInt(star.getAttribute('data-rating'));
+                if (starRating <= state.boyRating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+
+            // Atualizar estrelas do time rosa
+            girlStars.forEach(star => {
+                const starRating = parseInt(star.getAttribute('data-rating'));
+                if (starRating <= state.girlRating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Atualizar lista de mensagens no painel admin
+        function updateAdminMessagesList() {
+            adminMessagesList.innerHTML = '';
+            
+            // Atualizar valores nos campos
+            adminBoyVotesInput.value = state.boyVotes;
+            adminGirlVotesInput.value = state.girlVotes;
+            adminMessageCounterInput.value = state.messages;
+            adminSentMessagesInput.value = state.sentMessages;
+            adminActiveUsersInput.value = state.activeUsers;
+            adminCountdownTimeInput.value = state.countdownMinutes;
+            adminEventStatusSelect.value = state.eventStatus;
+            
+            // Adicionar mensagens à lista
+            state.chatMessages.forEach(message => {
+                const messageItem = document.createElement('div');
+                messageItem.className = `message-item ${message.type}`;
+                
+                const messageHeader = document.createElement('div');
+                messageHeader.className = 'message-item-header';
+                
+                const sender = document.createElement('div');
+                sender.className = 'message-item-sender';
+                sender.textContent = `${message.sender} (${message.type === 'boy' ? 'Menino' : message.type === 'girl' ? 'Menina' : 'Sistema'})`;
+                
+                const time = document.createElement('div');
+                time.className = 'message-item-time';
+                time.textContent = message.time;
+                
+                const content = document.createElement('div');
+                content.className = 'message-item-content';
+                content.textContent = message.content.length > 100 ? message.content.substring(0, 100) + '...' : message.content;
+                
+                const actions = document.createElement('div');
+                actions.className = 'message-item-actions';
+                
+                const editBtn = document.createElement('button');
+                editBtn.className = 'msg-action-btn edit';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i> Editar';
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditMessageModal(message.id);
+                });
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'msg-action-btn delete';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Excluir';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteMessage(message.id);
+                });
+                
+                const repliesCount = document.createElement('span');
+                repliesCount.style.marginLeft = 'auto';
+                repliesCount.style.fontSize = '0.8rem';
+                repliesCount.style.color = '#777';
+                repliesCount.textContent = `Respostas: ${message.replies.length}`;
+                
+                messageHeader.appendChild(sender);
+                messageHeader.appendChild(time);
+                
+                actions.appendChild(editBtn);
+                actions.appendChild(deleteBtn);
+                actions.appendChild(repliesCount);
+                
+                messageItem.appendChild(messageHeader);
+                messageItem.appendChild(content);
+                messageItem.appendChild(actions);
+                
+                adminMessagesList.appendChild(messageItem);
+            });
+        }
+
+        // Abrir modal para editar mensagem
+        function openEditMessageModal(messageId) {
+            const message = state.chatMessages.find(m => m.id === messageId);
+            if (message) {
+                state.editingMessageId = messageId;
+                editMessageText.value = message.content;
+                editMessageModal.classList.add('active');
+                editMessageText.focus();
+            }
+        }
+
+        // Excluir mensagem
+        function deleteMessage(messageId) {
+            if (confirm('Tem certeza que deseja excluir esta mensagem? Esta ação não pode ser desfeita.')) {
+                const messageIndex = state.chatMessages.findIndex(m => m.id === messageId);
+                if (messageIndex !== -1) {
+                    state.chatMessages.splice(messageIndex, 1);
+                    updateChat();
+                    updateAdminMessagesList();
+                    saveState();
+                    showNotification('Mensagem excluída com sucesso!', 'success');
+                }
+            }
+        }
+
+        // Mostrar notificação
+        function showNotification(text, type = 'success') {
+            notificationText.textContent = text;
+            notification.className = 'notification';
+            notification.classList.add(type, 'active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+
+        // Efeito especial ao votar
+        function triggerVoteEffect(type) {
+            // Remover efeitos anteriores
+            bodyElement.classList.remove('bg-blue', 'bg-pink');
+            headerElement.classList.remove('vote-blue', 'vote-pink');
+            teamBoySection.classList.remove('vote-active');
+            teamGirlSection.classList.remove('vote-active');
+            
+            // Limpar partículas e confetes anteriores
+            particlesContainer.innerHTML = '';
+            confettiContainer.innerHTML = '';
+            
+            if (type === 'boy') {
+                // Efeito azul
+                bodyElement.classList.add('bg-blue');
+                headerElement.classList.add('vote-blue');
+                teamBoySection.classList.add('vote-active');
+                
+                // Criar partículas azuis
+                createParticles('blue', 50);
+                
+                // Efeito de brilho azul
+                glowEffect.className = 'glow-effect blue';
+                glowEffect.style.opacity = '1';
+                glowEffect.style.width = '200%';
+                glowEffect.style.height = '200%';
+                
+                // Criar confetes azuis
+                createConfetti('blue', 100);
+                
+            } else if (type === 'girl') {
+                // Efeito rosa
+                bodyElement.classList.add('bg-pink');
+                headerElement.classList.add('vote-pink');
+                teamGirlSection.classList.add('vote-active');
+                
+                // Criar partículas rosas
+                createParticles('pink', 50);
+                
+                // Efeito de brilho rosa
+                glowEffect.className = 'glow-effect pink';
+                glowEffect.style.opacity = '1';
+                glowEffect.style.width = '200%';
+                glowEffect.style.height = '200%';
+                
+                // Criar confetes rosas
+                createConfetti('pink', 100);
+            }
+            
+            // Remover efeito após alguns segundos
+            setTimeout(() => {
+                glowEffect.style.opacity = '0';
+                glowEffect.style.width = '0';
+                glowEffect.style.height = '0';
+                
+                // Remover classes de fundo após um tempo
+                setTimeout(() => {
+                    bodyElement.classList.remove('bg-blue', 'bg-pink');
+                    headerElement.classList.remove('vote-blue', 'vote-pink');
+                    teamBoySection.classList.remove('vote-active');
+                    teamGirlSection.classList.remove('vote-active');
+                }, 3000);
+            }, 2000);
+        }
+
+        // Criar partículas para efeito visual
+        function createParticles(color, count) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = `particle ${color}`;
+                
+                // Tamanho aleatório
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posição aleatória
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Animação
+                particle.style.animation = `particleFloat ${Math.random() * 3 + 2}s ease-in-out forwards`;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Remover partícula após animação
+                setTimeout(() => {
+                    particle.remove();
+                }, 5000);
+            }
+            
+            // Adicionar CSS para animação de partículas se não existir
+            if (!document.querySelector('#particle-animation')) {
+                const style = document.createElement('style');
+                style.id = 'particle-animation';
+                style.textContent = `
+                    @keyframes particleFloat {
+                        0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+                        10% { opacity: 1; }
+                        90% { opacity: 1; }
+                        100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Criar efeito de confete
+        function createConfetti(color, count) {
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti-piece ${color}`;
+                
+                // Posição inicial aleatória no topo
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `-30px`;
+                
+                // Rotação aleatória
+                const rotation = Math.random() * 360;
+                confetti.style.transform = `rotate(${rotation}deg)`;
+                
+                // Animação única para cada confete
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 1;
+                
+                confetti.style.animation = `confettiFall ${duration}s ease-in ${delay}s forwards`;
+                confetti.style.opacity = '1';
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remover confete após animação
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000);
+            }
+            
+            // Adicionar CSS para animação de confete se não existir
+            if (!document.querySelector('#confetti-animation')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-animation';
+                style.textContent = `
+                    @keyframes confettiFall {
+                        0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+                        10% { opacity: 1; }
+                        100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Salvar estado no localStorage
+        function saveState() {
+            localStorage.setItem('babyRevelationState', JSON.stringify(state));
+        }
+
+        // Pausar sons quando a aba não está visível
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (isMusicPlaying && backgroundMusic) {
+                    backgroundMusic.pause();
+                }
+                if (heartbeatInterval) {
+                    clearInterval(heartbeatInterval);
+                }
+            } else {
+                if (isMusicPlaying && backgroundMusic) {
+                    backgroundMusic.play();
+                }
+                if (isHeartbeatPlaying) {
+                    syncHeartbeatWithAnimation();
+                }
+            }
+        });
+
+        // Inicializar a aplicação
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
