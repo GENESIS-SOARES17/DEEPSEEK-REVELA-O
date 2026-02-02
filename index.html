@@ -996,7 +996,7 @@
 
         .main-container {
             width: 90%;
-            height: 85vh;
+            height: 80vh; /* ALTERADO DE 85vh PARA 80vh */
             background-color: white;
             border-radius: 20px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
@@ -1377,11 +1377,11 @@
 
         /* Chat section - CENTRAL - AUMENTADA */
         .chat-column {
-            flex: 2.5; /* Aumentado de 1.5 para 2.5 */
+            flex: 2.5; /* AUMENTADO DE 1.5 PARA 2.5 */
             display: flex;
             flex-direction: column;
             padding: 25px;
-            min-width: 500px; /* Aumentado de 400px para 500px */
+            min-width: 500px; /* AUMENTADO DE 400px PARA 500px */
             border-left: 1px solid #eaeaea;
             border-right: 1px solid #eaeaea;
             transition: all 0.5s ease;
@@ -1408,7 +1408,7 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
-            max-height: calc(100% - 120px); /* Aumentado para dar mais espaço ao chat */
+            max-height: calc(100% - 120px); /* AUMENTADO PARA DAR MAIS ESPAÇO AO CHAT */
         }
 
         .message {
@@ -1804,11 +1804,11 @@
             }
             
             .main-container {
-                height: 90vh;
+                height: 85vh; /* AJUSTADO DE 90vh PARA 85vh */
             }
             
             .chat-container {
-                max-height: 400px; /* Aumentado para mobile */
+                max-height: 400px; /* AUMENTADO PARA MOBILE */
             }
             
             .event-countdown, .user-name-display {
@@ -1845,7 +1845,7 @@
         @media (max-width: 768px) {
             .main-container {
                 width: 98%;
-                height: 95vh;
+                height: 90vh; /* AJUSTADO DE 95vh PARA 90vh */
                 border-radius: 15px;
             }
             
@@ -2014,7 +2014,7 @@
                 <div class="admin-control">
                     <label>Votos Time Rosa (Menina)</label>
                     <div class="counter-controls">
-                        <button class="counter-btn decrement" data-target="girl-votes">-</button>
+                        <button class="counter-btn decrement" data-target="girl-votes">2</button>
                         <input type="number" id="admin-girl-votes" value="22" min="0">
                         <button class="counter-btn increment" data-target="girl-votes">+</button>
                     </div>
